@@ -11,7 +11,10 @@ WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project
+    --mount=type=bind,source=README.md,target=README.md \
+    uv sync --locked --no-install-project \
+    && uv run python -m ensurepip --upgrade \
+    && uv run python -m spacy download en_core_web_sm
 
 # Copy the project source code
 COPY . /app

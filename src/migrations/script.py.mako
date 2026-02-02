@@ -5,6 +5,10 @@ Revises: ${down_revision | comma,n}
 Create Date: ${create_date}
 
 """
+
+# ruff: noqa
+# mypy: ignore-errors
+
 from typing import Sequence, Union
 
 from alembic import op

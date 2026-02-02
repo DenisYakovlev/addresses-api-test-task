@@ -19,6 +19,7 @@ services:
       - db
       - redis
       - run_migrations
+      - seed_database
     volumes:
       - ./src/app:/code/app
       - ./src/.env:/code/.env
@@ -65,6 +66,19 @@ services:
     command: alembic upgrade head
     volumes:
       - ./src:/code
+
+  seed_database:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - ./src/.env
+    depends_on:
+      - db
+      - run_migrations
+    command: python -m src.scripts.seed_database
+    volumes:
+      - ./src:/code/src
 
   #-------- uncomment to create first superuser --------
   create_superuser:
