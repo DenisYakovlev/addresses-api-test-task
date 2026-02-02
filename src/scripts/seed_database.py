@@ -24,7 +24,7 @@ def row_to_schema(row: list) -> AddressCreateInternal:
 
     address = AddressCreateInternal(
         name=faker.name(),
-        phone=faker.phone_number(),
+        phone=faker.numerify("+1##########"),
         email=faker.email(),
         company_name=faker.company(),
         address_line1=f"{number} {street}",

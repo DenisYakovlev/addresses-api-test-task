@@ -5,6 +5,7 @@ from typing import Any
 import anyio
 import fastapi
 import redis.asyncio as redis
+import spacy
 from arq import create_pool
 from arq.connections import RedisSettings
 from fastapi import APIRouter, Depends, FastAPI
@@ -31,6 +32,8 @@ from .config import (
 )
 from .db.database import Base
 from .db.database import async_engine as engine
+from .exceptions.nlp_exceptions import NLPInitException
+from .nlp import model
 from .utils import cache, queue
 
 
@@ -77,6 +80,13 @@ async def set_threadpool_tokens(number_of_tokens: int = 100) -> None:
     limiter.total_tokens = number_of_tokens
 
 
+async def init_nlp_model() -> None:
+    try:
+        model.nlp_model = spacy.load("en_core_web_sm")
+    except Exception as e:
+        raise NLPInitException() from e
+
+
 def lifespan_factory(
     settings: (
         DatabaseSettings
@@ -113,6 +123,8 @@ def lifespan_factory(
 
             if create_tables_on_start:
                 await create_tables()
+
+            await init_nlp_model()
 
             initialization_complete.set()
 

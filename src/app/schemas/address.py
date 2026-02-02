@@ -60,4 +60,41 @@ class AddressUpdateInternal(AddressUpdate):
 
 class AddressDelete(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    pass
+
+
+class AddressCategorized(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = None
+    phone: str | None = None
+    email: str | None = None
+    company_name: str | None = None
+
+    address_line1: str | None = None
+    address_line2: str | None = None
+    address_line3: str | None = None
+
+    city_locality: str | None = None
+    state_province: str | None = None
+    postal_code: str | None = None
+    country_code: str | None = None
+
+    address_residential_indicator: AddressResidentialIndicator = "unknown"
+
+
+class AddressRecognizeBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    address: AddressCategorized | None = None
+
+
+class AddressRecognizeEntitySchema(BaseModel):
+    text: str
+    label: str
+    start_index: int
+    end_index: int
+
+class AddressRecognizeResponse(BaseModel):
+    address: AddressRead
+    entities: list[AddressRecognizeEntitySchema]

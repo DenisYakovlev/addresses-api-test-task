@@ -9,6 +9,8 @@ from ..models.tier import Tier
 from ..models.user import User
 from ..schemas.tier import TierCreate, TierUpdate
 from ..schemas.user import UserCreate, UserCreateInternal, UserUpdate
+from ..models.address import Address
+from ..schemas.address import AddressCreate, AddressUpdate
 
 
 class PostCreateAdmin(BaseModel):
@@ -48,5 +50,12 @@ def register_admin_views(admin: CRUDAdmin) -> None:
         model=Tier,
         create_schema=TierCreate,
         update_schema=TierUpdate,
+        allowed_actions={"view", "create", "update", "delete"},
+    )
+
+    admin.add_view(
+        model=Address,
+        create_schema=AddressCreate,
+        update_schema=AddressUpdate,
         allowed_actions={"view", "create", "update", "delete"},
     )
